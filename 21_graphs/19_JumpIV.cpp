@@ -9,6 +9,48 @@ using namespace std;        //LeetCode : 1345 Hard
 /*
     LeetCode 1345 : Jump Game IV (Hard)
     Approach: BFS + Unordered Map
+
+    Topic: Jump Game IV
+
+    Key Concepts:
+    1. Use unordered_map<int, vector<int>> to store all indices
+       having the same array value.
+
+    2. BFS explores all possible jumps level by level.
+       Each BFS level represents one jump.
+
+    3. Three possible movements:
+       a. Move to index i-1 (Left).
+       b. Move to index i+1 (Right).
+       c. Jump to any index having the same value.
+
+    4. Use vector<bool> vis(n, false) to avoid revisiting
+       already visited indices.
+
+    5. Mark visited when pushing into the queue:
+       vis[next] = true;
+
+    6. Most Important Optimization:
+       m[arr[idx]].clear();
+
+       Clear the processed value's index list so that
+       the same-value group is not traversed repeatedly.
+
+    7. Increment jumps after processing one complete
+       BFS level.
+
+    Important Notes:
+    - If n == 1, return 0.
+    - BFS guarantees the minimum number of jumps.
+    - Always mark the starting index as visited:
+      vis[0] = true;
+
+    Time Complexity: O(N) Average
+    Space Complexity: O(N)
+
+    Key Takeaway:
+    BFS + Hash Map + Clearing Processed Groups
+    gives an optimal O(N) average-time solution.
 */
 
 class Solution{     
