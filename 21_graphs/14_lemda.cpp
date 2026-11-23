@@ -22,7 +22,7 @@ using namespace std;
         - [] : Capture clause, captures no outside variables.
         - (a, b) : Parameters representing two tasks.
         - const vector<int>& : Passes vectors by reference
-        without copying and prevents modification.
+            without copying and prevents modification.
         - a[1] - a[0] : Energy difference of task a.
         - b[1] - b[0] : Energy difference of task b.
         - > : Sorts tasks in descending order of energy difference.
@@ -46,16 +46,16 @@ public:
 
     int minimumEffort(vector<vector<int>>& tasks) {
 
-        auto lembda = [](vector<int>& a, vector<int>& b){
-            return (a[1] - a[0]) > (b[1] - b[0]); //lembda function
-        }; 
+        // auto lembda = [](vector<int>& a, vector<int>& b){
+        //     return (a[1] - a[0]) > (b[1] - b[0]); //lembda function
+        // }; 
 
-        sort(tasks.begin(), tasks.end(), lembda); //customised sorting using lembda function
+        // sort(tasks.begin(), tasks.end(), lembda); //customised sorting using lembda function
 
-        // sort(tasks.begin(), tasks.end(),
-        //     [](vector<int>& a, vector<int>& b) {    //Lemda Function
-        //         return (a[1] - a[0]) > (b[1] - b[0]);
-        //     });
+        sort(tasks.begin(), tasks.end(),
+            [](vector<int>& a, vector<int>& b) {    //Lemda Function
+                return (a[1] - a[0]) > (b[1] - b[0]);
+            });
 
         int energy = 0;
         int ans = 0;
