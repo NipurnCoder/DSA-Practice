@@ -120,9 +120,10 @@ public:
 };
 
 int main(){
+
     Solution s;
 
-    vector<int> arr = {100, -23, -23, 404, 100, 23, 23, 23, 3, 404}; //0-->4-->3-->9
+    vector<int> arr = {100, -23, -23, 404, 100, 23, 23, 23, 3, 404}; //0-->4-->3-->9 index
 
     cout<<s.minJumps(arr)<<endl;
 
