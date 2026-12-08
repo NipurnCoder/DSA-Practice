@@ -10,8 +10,6 @@ using namespace std;        //LeetCode : 1345 Hard
     LeetCode 1345 : Jump Game IV (Hard)
     Approach: BFS + Unordered Map
 
-    Topic: Jump Game IV
-
     Key Concepts:
     1. Use unordered_map<int, vector<int>> to store all indices
        having the same array value.
